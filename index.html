@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git, GitHub, GitLab & Bitbucket: Guia Completo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --git-orange: #F05032;
+            --git-dark: #E44C30;
+            --git-light: #FDE8E5;
+            --github-black: #24292E;
+            --github-dark: #1B1F23;
+            --github-light: #F6F8FA;
+            --gitlab-orange: #FC6D26;
+            --gitlab-dark: #E24329;
+            --gitlab-light: #FFEFE8;
+            --bitbucket-blue: #0052CC;
+            --bitbucket-dark: #0047AB;
+            --bitbucket-light: #E6F0FF;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #666;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --error-color: #e74c3c;
+            --linkedin-blue: #0077b5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--git-dark), var(--github-black), var(--gitlab-dark), var(--bitbucket-dark));
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .signature {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-align: right;
+        }
+        
+        .signature p {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--linkedin-blue);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .linkedin-btn:hover {
+            background-color: #006097;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--git-dark);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--git-orange), var(--github-black), var(--gitlab-orange), var(--bitbucket-blue));
+            margin: 10px auto;
+        }
+        
+        .github-section .section-title {
+            color: var(--github-black);
+        }
+        
+        .gitlab-section .section-title {
+            color: var(--gitlab-dark);
+        }
+        
+        .bitbucket-section .section-title {
+            color: var(--bitbucket-dark);
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .git-card h3 {
+            color: var(--git-dark);
+        }
+        
+        .github-card h3 {
+            color: var(--github-black);
+        }
+        
+        .gitlab-card h3 {
+            color: var(--gitlab-dark);
+        }
+        
+        .bitbucket-card h3 {
+            color: var(--bitbucket-dark);
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .four-columns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .pros, .cons {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .git-pros {
+            background-color: rgba(240, 80, 50, 0.1);
+            border-left: 4px solid var(--git-orange);
+        }
+        
+        .git-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .github-pros {
+            background-color: rgba(36, 41, 46, 0.1);
+            border-left: 4px solid var(--github-black);
+        }
+        
+        .github-cons {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #666;
+        }
+        
+        .gitlab-pros {
+            background-color: rgba(252, 109, 38, 0.1);
+            border-left: 4px solid var(--gitlab-orange);
+        }
+        
+        .gitlab-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .bitbucket-pros {
+            background-color: rgba(0, 82, 204, 0.1);
+            border-left: 4px solid var(--bitbucket-blue);
+        }
+        
+        .bitbucket-cons {
+            background-color: rgba(0, 0, 255, 0.05);
+            border-left: 4px solid #6b6bff;
+        }
+        
+        .pros h4, .cons h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .pros ul, .cons ul {
+            padding-left: 20px;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 8px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--git-orange), var(--github-black), var(--gitlab-orange), var(--bitbucket-blue));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+        
+        .git-item::after {
+            border: 4px solid var(--git-orange);
+        }
+        
+        .github-item::after {
+            border: 4px solid var(--github-black);
+        }
+        
+        .gitlab-item::after {
+            border: 4px solid var(--gitlab-orange);
+        }
+        
+        .bitbucket-item::after {
+            border: 4px solid var(--bitbucket-blue);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -12px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+        
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .command-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .git-command-card {
+            border-left: 4px solid var(--git-orange);
+        }
+        
+        .github-command-card {
+            border-left: 4px solid var(--github-black);
+        }
+        
+        .gitlab-command-card {
+            border-left: 4px solid var(--gitlab-orange);
+        }
+        
+        .bitbucket-command-card {
+            border-left: 4px solid var(--bitbucket-blue);
+        }
+        
+        .command-card h4 {
+            margin-bottom: 10px;
+        }
+        
+        .git-command-card h4 {
+            color: var(--git-dark);
+        }
+        
+        .github-command-card h4 {
+            color: var(--github-black);
+        }
+        
+        .gitlab-command-card h4 {
+            color: var(--gitlab-dark);
+        }
+        
+        .bitbucket-command-card h4 {
+            color: var(--bitbucket-dark);
+        }
+        
+        .command-card code {
+            background-color: var(--light-gray);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            display: block;
+            margin: 5px 0;
+        }
+        
+        .error-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .error-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .error-item h4 {
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .git-faq-item {
+            border-left: 4px solid var(--git-orange);
+        }
+        
+        .github-faq-item {
+            border-left: 4px solid var(--github-black);
+        }
+        
+        .gitlab-faq-item {
+            border-left: 4px solid var(--gitlab-orange);
+        }
+        
+        .bitbucket-faq-item {
+            border-left: 4px solid var(--bitbucket-blue);
+        }
+        
+        .faq-question {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .git-faq-question {
+            color: var(--git-dark);
+        }
+        
+        .github-faq-question {
+            color: var(--github-black);
+        }
+        
+        .gitlab-faq-question {
+            color: var(--gitlab-dark);
+        }
+        
+        .bitbucket-faq-question {
+            color: var(--bitbucket-dark);
+        }
+        
+        .faq-answer {
+            display: none;
+            padding-top: 15px;
+            border-top: 1px solid var(--medium-gray);
+            margin-top: 10px;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .git-faq-toggle {
+            color: var(--git-dark);
+        }
+        
+        .github-faq-toggle {
+            color: var(--github-black);
+        }
+        
+        .gitlab-faq-toggle {
+            color: var(--gitlab-dark);
+        }
+        
+        .bitbucket-faq-toggle {
+            color: var(--bitbucket-dark);
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .command-category {
+            margin-bottom: 30px;
+        }
+        
+        .command-category h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .git-command-category h3 {
+            color: var(--git-dark);
+            border-bottom: 2px solid var(--git-light);
+        }
+        
+        .github-command-category h3 {
+            color: var(--github-black);
+            border-bottom: 2px solid var(--github-light);
+        }
+        
+        .gitlab-command-category h3 {
+            color: var(--gitlab-dark);
+            border-bottom: 2px solid var(--gitlab-light);
+        }
+        
+        .bitbucket-command-category h3 {
+            color: var(--bitbucket-dark);
+            border-bottom: 2px solid var(--bitbucket-light);
+        }
+        
+        .command-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .command-example {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .git-command-example {
+            border-left: 3px solid var(--git-orange);
+        }
+        
+        .github-command-example {
+            border-left: 3px solid var(--github-black);
+        }
+        
+        .gitlab-command-example {
+            border-left: 3px solid var(--gitlab-orange);
+        }
+        
+        .bitbucket-command-example {
+            border-left: 3px solid var(--bitbucket-blue);
+        }
+        
+        .command-example code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 4px;
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .platform-comparison {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .comparison-item {
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .git-comparison {
+            background-color: rgba(240, 80, 50, 0.05);
+            border: 2px solid var(--git-light);
+        }
+        
+        .github-comparison {
+            background-color: rgba(36, 41, 46, 0.05);
+            border: 2px solid var(--github-light);
+        }
+        
+        .gitlab-comparison {
+            background-color: rgba(252, 109, 38, 0.05);
+            border: 2px solid var(--gitlab-light);
+        }
+        
+        .bitbucket-comparison {
+            background-color: rgba(0, 82, 204, 0.05);
+            border: 2px solid var(--bitbucket-light);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--git-dark), var(--github-black), var(--gitlab-dark), var(--bitbucket-dark));
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-signature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-signature p {
+            margin: 0;
+        }
+        
+        .hashtags {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .hashtags span {
+            margin: 0 5px;
+        }
+        
+        @media (max-width: 1024px) {
+            .four-columns, .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .two-columns, .pros-cons, .four-columns, .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd)::after, 
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
+            .signature {
+                position: static;
+                text-align: center;
+                margin-top: 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="signature">
+                <p>Desenvolvido por:</p>
+                <a href="https://www.linkedin.com/in/rafael-ferreira-dev/" class="linkedin-btn" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                    Rafael Ferreira da Silva
+                </a>
+            </div>
+            <div class="logo">📚</div>
+            <h1>Git, GitHub, GitLab & Bitbucket</h1>
+            <p class="subtitle">Guia completo sobre versionamento de código e plataformas de colaboração. Tudo que você precisa saber para dominar o controle de versão.</p>
+        </div>
+    </header>
+    
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre as Ferramentas</h2>
+            <div class="card">
+                <div class="four-columns">
+                    <div class="comparison-item git-comparison">
+                        <div class="platform-icon">🔧</div>
+                        <h3>Git</h3>
+                        <p><strong>Sistema de controle de versão</strong> distribuído criado por Linus Torvalds em 2005.</p>
+                        <p><strong>Foco:</strong> Controle de versão local</p>
+                    </div>
+                    <div class="comparison-item github-comparison">
+                        <div class="platform-icon">🐙</div>
+                        <h3>GitHub</h3>
+                        <p><strong>Plataforma de hospedagem</strong> de código baseada em Git. Adquirida pela Microsoft.</p>
+                        <p><strong>Foco:</strong> Colaboração e comunidade</p>
+                    </div>
+                    <div class="comparison-item gitlab-comparison">
+                        <div class="platform-icon">🦊</div>
+                        <h3>GitLab</h3>
+                        <p><strong>Plataforma DevOps completa</strong> com CI/CD integrado. Open source e enterprise.</p>
+                        <p><strong>Foco:</strong> DevOps completo</p>
+                    </div>
+                    <div class="comparison-item bitbucket-comparison">
+                        <div class="platform-icon">🚀</div>
+                        <h3>Bitbucket</h3>
+                        <p><strong>Plataforma da Atlassian</strong> focada em integração com Jira e outras ferramentas.</p>
+                        <p><strong>Foco:</strong> Integração empresarial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="pros-cons">
+        <div class="container">
+            <h2 class="section-title">Vantagens e Desvantagens</h2>
+            
+            <div class="platform-comparison">
+                <h3 style="text-align: center; margin-bottom: 30px;">📊 Comparação Entre Plataformas</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item git-comparison">
+                        <h4>🔧 Git</h4>
+                        <p><strong>+</strong> Rápido e eficiente</p>
+                        <p><strong>+</strong> Trabalho offline</p>
+                        <p><strong>+</strong> Flexível</p>
+                        <p><strong>-</strong> Curva de aprendizado</p>
+                        <p><strong>-</strong> Apenas local</p>
+                    </div>
+                    <div class="comparison-item github-comparison">
+                        <h4>🐙 GitHub</h4>
+                        <p><strong>+</strong> Maior comunidade</p>
+                        <p><strong>+</strong> GitHub Actions</p>
+                        <p><strong>+</strong> Social coding</p>
+                        <p><strong>-</strong> Preço para private</p>
+                        <p><strong>-</strong> Menos integrado</p>
+                    </div>
+                    <div class="comparison-item gitlab-comparison">
+                        <h4>🦊 GitLab</h4>
+                        <p><strong>+</strong> DevOps completo</p>
+                        <p><strong>+</strong> Self-hosted</p>
+                        <p><strong>+</strong> CI/CD integrado</p>
+                        <p><strong>-</strong> Performance</p>
+                        <p><strong>-</strong> UI complexa</p>
+                    </div>
+                    <div class="comparison-item bitbucket-comparison">
+                        <h4>🚀 Bitbucket</h4>
+                        <p><strong>+</strong> Integração Jira</p>
+                        <p><strong>+</strong> Preço competitivo</p>
+                        <p><strong>+</strong> Foco enterprise</p>
+                        <p><strong>-</strong> Comunidade menor</p>
+                        <p><strong>-</strong> Menos features</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="usage">
+        <div class="container">
+            <h2 class="section-title">Quando Usar Cada Um</h2>
+            <div class="two-columns">
+                <div class="card git-card">
+                    <h3>✅ Git - Use Sempre!</h3>
+                    <ul>
+                        <li>Controle de versão local de qualquer projeto</li>
+                        <li>Backup incremental do código</li>
+                        <li>Histórico de mudanças detalhado</li>
+                        <li>Branching e merging</li>
+                        <li>Trabalho em equipe coordenado</li>
+                    </ul>
+                </div>
+                <div class="card github-card">
+                    <h3>🐙 GitHub - Para:</h3>
+                    <ul>
+                        <li>Projetos open source</li>
+                        <li>Comunidade e colaboração</li>
+                        <li>Portfólio de desenvolvedores</li>
+                        <li>CI/CD com GitHub Actions</li>
+                        <li>Projetos pessoais e estudos</li>
+                    </ul>
+                </div>
+                <div class="card gitlab-card">
+                    <h3>🦊 GitLab - Ideal para:</h3>
+                    <ul>
+                        <li>DevOps completo</li>
+                        <li>Empresas que precisam de self-hosting</li>
+                        <li>CI/CD integrado nativo</li>
+                        <li>Container registry e Kubernetes</li>
+                        <li>Projetos enterprise</li>
+                    </ul>
+                </div>
+                <div class="card bitbucket-card">
+                    <h3>🚀 Bitbucket - Recomendado para:</h3>
+                    <ul>
+                        <li>Equipes que usam Atlassian (Jira, Confluence)</li>
+                        <li>Empresas com foco em integração</li>
+                        <li>Preços competitivos para equipes pequenas</li>
+                        <li>Workflows empresariais estabelecidos</li>
+                        <li>Integração com Slack e outras ferramentas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">Linha do Tempo</h2>
+            <div class="timeline">
+                <div class="timeline-item git-item">
+                    <div class="timeline-content">
+                        <h3>2005 - Git</h3>
+                        <p>Linus Torvalds cria o Git para substituir o BitKeeper no desenvolvimento do Linux</p>
+                    </div>
+                </div>
+                <div class="timeline-item github-item">
+                    <div class="timeline-content">
+                        <h3>2008 - GitHub</h3>
+                        <p>Fundado por Tom Preston-Werner, Chris Wanstrath e PJ Hyett</p>
+                    </div>
+                </div>
+                <div class="timeline-item bitbucket-item">
+                    <div class="timeline-content">
+                        <h3>2008 - Bitbucket</h3>
+                        <p>Fundado por Jesper Noehr, inicialmente suportando apenas Mercurial</p>
+                    </div>
+                </div>
+                <div class="timeline-item gitlab-item">
+                    <div class="timeline-content">
+                        <h3>2011 - GitLab</h3>
+                        <p>Dmitriy Zaporozhets e Valery Sizov criam o GitLab como projeto open source</p>
+                    </div>
+                </div>
+                <div class="timeline-item github-item">
+                    <div class="timeline-content">
+                        <h3>2018 - Microsoft + GitHub</h3>
+                        <p>Microsoft adquire o GitHub por US$ 7.5 bilhões</p>
+                    </div>
+                </div>
+                <div class="timeline-item gitlab-item">
+                    <div class="timeline-content">
+                        <h3>2021 - GitLab IPO</h3>
+                        <p>GitLab faz IPO na NASDAQ com valuation de US$ 11 bilhões</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="commands">
+        <div class="container">
+            <h2 class="section-title">Comandos e Fluxos Principais</h2>
+            
+            <div class="command-category git-command-category">
+                <h3>🔧 Git - Comandos Essenciais</h3>
+                <div class="command-list">
+                    <div class="command-card git-command-card">
+                        <h4>Configuração Inicial</h4>
+                        <code>git config --global user.name "Seu Nome"</code>
+                        <code>git config --global user.email "seu@email.com"</code>
+                        <code>git init</code>
+                        <code>git clone [url]</code>
+                    </div>
+                    <div class="command-card git-command-card">
+                        <h4>Commits Básicos</h4>
+                        <code>git status</code>
+                        <code>git add .</code>
+                        <code>git commit -m "mensagem"</code>
+                        <code>git log</code>
+                    </div>
+                    <div class="command-card git-command-card">
+                        <h4>Branching e Merging</h4>
+                        <code>git branch</code>
+                        <code>git checkout -b nova-branch</code>
+                        <code>git merge branch</code>
+                        <code>git rebase branch</code>
+                    </div>
+                    <div class="command-card git-command-card">
+                        <h4>Remote e Push</h4>
+                        <code>git remote add origin [url]</code>
+                        <code>git push -u origin main</code>
+                        <code>git pull</code>
+                        <code>git fetch</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category github-command-category">
+                <h3>🐙 GitHub - Fluxos de Trabalho</h3>
+                <div class="command-list">
+                    <div class="command-card github-command-card">
+                        <h4>Fork e Pull Request</h4>
+                        <code>Fork no repositório</code>
+                        <code>git clone seu-fork</code>
+                        <code>git remote add upstream original</code>
+                        <code>git push origin feature-branch</code>
+                    </div>
+                    <div class="command-card github-command-card">
+                        <h4>GitHub CLI</h4>
+                        <code>gh repo clone [repo]</code>
+                        <code>gh pr create</code>
+                        <code>gh pr checkout [number]</code>
+                        <code>gh issue list</code>
+                    </div>
+                    <div class="command-card github-command-card">
+                        <h4>GitHub Actions</h4>
+                        <code>.github/workflows/ci.yml</code>
+                        <code>on: [push, pull_request]</code>
+                        <code>jobs: build → runs-on → steps</code>
+                        <code>uses: actions/checkout@v2</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category gitlab-command-category">
+                <h3>🦊 GitLab - CI/CD e DevOps</h3>
+                <div class="command-list">
+                    <div class="command-card gitlab-command-card">
+                        <h4>GitLab CI/CD</h4>
+                        <code>.gitlab-ci.yml</code>
+                        <code>stages: [test, build, deploy]</code>
+                        <code>image: node:latest</code>
+                        <code>script: [npm test, npm build]</code>
+                    </div>
+                    <div class="command-card gitlab-command-card">
+                        <h4>Merge Requests</h4>
+                        <code>Create merge request</code>
+                        <code>Reviewers e assignees</code>
+                        <code>Pipeline status</code>
+                        <code>Auto DevOps</code>
+                    </div>
+                    <div class="command-card gitlab-command-card">
+                        <h4>Container Registry</h4>
+                        <code>docker login registry.gitlab.com</code>
+                        <code>docker build -t registry.gitlab.com/...</code>
+                        <code>docker push registry.gitlab.com/...</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="errors">
+        <div class="container">
+            <h2 class="section-title">Erros Mais Comuns</h2>
+            <div class="error-list">
+                <div class="error-item">
+                    <h4>1. fatal: not a git repository</h4>
+                    <p>Comando git executado fora de um repositório. Solução: git init</p>
+                </div>
+                <div class="error-item">
+                    <h4>2. failed to push some refs</h4>
+                    <p>Conflito entre commits local e remoto. Solução: git pull então git push</p>
+                </div>
+                <div class="error-item">
+                    <h4>3. merge conflict</h4>
+                    <p>Conflito entre branches. Solução: Resolver conflitos manualmente nos arquivos</p>
+                </div>
+                <div class="error-item">
+                    <h4>4. permission denied (publickey)</h4>
+                    <p>Problema de autenticação SSH. Solução: Configurar chave SSH no GitHub/GitLab</p>
+                </div>
+                <div class="error-item">
+                    <h4>5. detached HEAD state</h4>
+                    <p>Checkout em um commit específico. Solução: git checkout branch-name</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Tira-Dúvidas</h2>
+            <div class="faq-container">
+                <div class="faq-item git-faq-item">
+                    <div class="faq-question git-faq-question">
+                        <span>Qual a diferença entre Git, GitHub, GitLab e Bitbucket?</span>
+                        <span class="faq-toggle git-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Git:</strong> Sistema de controle de versão (ferramenta de linha de comando)</p>
+                        <p><strong>GitHub:</strong> Plataforma de hospedagem de repositórios Git + features sociais</p>
+                        <p><strong>GitLab:</strong> Plataforma completa DevOps com CI/CD integrado</p>
+                        <p><strong>Bitbucket:</strong> Plataforma da Atlassian focada em integração empresarial</p>
+                        <p><em>Resumo: Git é a ferramenta, os outros são plataformas que usam Git.</em></p>
+                    </div>
+                </div>
+                
+                <div class="faq-item github-faq-item">
+                    <div class="faq-question github-faq-question">
+                        <span>GitHub vs GitLab: qual escolher?</span>
+                        <span class="faq-toggle github-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>GitHub se você precisa:</strong></p>
+                        <ul>
+                            <li>Maior comunidade e visibilidade</li>
+                            <li>Projetos open source</li>
+                            <li>GitHub Actions para CI/CD</li>
+                            <li>Portfólio pessoal</li>
+                        </ul>
+                        <p><strong>GitLab se você precisa:</strong></p>
+                        <ul>
+                            <li>DevOps completo integrado</li>
+                            <li>Self-hosting/on-premise</li>
+                            <li>CI/CD nativo sem config extra</li>
+                            <li>Container registry e Kubernetes</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item gitlab-faq-item">
+                    <div class="faq-question gitlab-faq-question">
+                        <span>Como migrar entre plataformas?</span>
+                        <span class="faq-toggle gitlab-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>GitHub → GitLab:</strong> Use a funcionalidade de import nativa do GitLab</p>
+                        <p><strong>Bitbucket → GitHub:</strong> Use ferramentas de import ou git clone + git push</p>
+                        <p><strong>Migração manual:</strong></p>
+                        <code>git clone --mirror [old-repo]</code>
+                        <code>cd [repo.git]</code>
+                        <code>git push --mirror [new-repo]</code>
+                        <p><strong>Dica:</strong> Mantenha o histórico de issues e PRs usando ferramentas de migração específicas</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bitbucket-faq-item">
+                    <div class="faq-question bitbucket-faq-question">
+                        <span>Qual é melhor para empresas?</span>
+                        <span class="faq-toggle bitbucket-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Depende do contexto:</strong></p>
+                        <ul>
+                            <li><strong>GitHub Enterprise:</strong> Se já usa Microsoft ecosystem</li>
+                            <li><strong>GitLab Self-Managed:</strong> Se precisa de controle total e DevOps completo</li>
+                            <li><strong>Bitbucket Data Center:</strong> Se já usa stack Atlassian (Jira, Confluence)</li>
+                            <li><strong>GitHub Teams:</strong> Para equipes menores que querem comunidade</li>
+                        </ul>
+                        <p><strong>Considerações:</strong> Preço, integrações, segurança, compliance, team size</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-signature">
+                    <p>Desenvolvido por Rafael Ferreira da Silva</p>
+                    <a href="https://www.linkedin.com/in/rafael-ferreira-dev/" class="linkedin-btn" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                        Conecte-se no LinkedIn
+                    </a>
+                </div>
+                <div>
+                    <p>Guia completo sobre Git, GitHub, GitLab e Bitbucket para desenvolvedores, equipes DevOps, empresas e entusiastas de tecnologia</p>
+                    <div class="hashtags">
+                        <span>#Git</span>
+                        <span>#GitHub</span>
+                        <span>#GitLab</span>
+                        <span>#Bitbucket</span>
+                        <span>#Versionamento</span>
+                        <span>#DevOps</span>
+                        <span>#CI/CD</span>
+                        <span>#Programação</span>
+                        <span>#Desenvolvimento</span>
+                        <span>#Tecnologia</span>
+                        <span>#Devs</span>
+                        <span>#OpenSource</span>
+                        <span>#CEO</span>
+                        <span>#EmpresasDeTecnologia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const answer = question.nextElementSibling;
+                const toggle = question.querySelector('.faq-toggle');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-toggle').textContent = '+';
+                    }
+                });
+                
+                // Toggle current FAQ
+                faqItem.classList.toggle('active');
+                toggle.textContent = faqItem.classList.contains('active') ? '−' : '+';
+            });
+        });
+    </script>
+</body>
+</html>
